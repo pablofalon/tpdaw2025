@@ -1,5 +1,4 @@
 'use strict';
-
 var nameModalElement;
 var playerNameInputElement;
 var nameErrorElement;
@@ -15,30 +14,12 @@ var resultMessageElement;
 var configErrorModalElement;
 var resultRestartButtonElement;
 var resultCloseButtonElement;
-
-function showConfigErrorModal() {
-    configErrorModalElement.classList.remove('hidden');
-}
-
-function showNameModal() {
-    nameModalElement.classList.remove('hidden');
-}
-
-function showResultModal(didWin) {
-    if (didWin) {
-        resultTitleElement.textContent = '¡Ganaste!';
-        resultMessageElement.textContent = playerName + ', completaste el tablero en ' + timerSeconds + ' segundos.';
-    } else {
-        resultTitleElement.textContent = '¡Perdiste!';
-        resultMessageElement.textContent = playerName + ', pisaste una mina.';
-    }
-    resultModalElement.classList.remove('hidden');
-}
-
-function hideResultModal() {
-    resultModalElement.classList.add('hidden');
-}
-
+var rankingButtonElement;
+var rankingModalElement;
+var rankingListElement;
+var rankingEmptyElement;
+var rankingCloseButtonElement;
+var sortSelectorElement;
 function initializeDom() {
     nameModalElement = document.getElementById('name-modal');
     playerNameInputElement = document.getElementById('player-name-input');
@@ -55,11 +36,16 @@ function initializeDom() {
     configErrorModalElement = document.getElementById('config-error-modal');
     resultRestartButtonElement = document.getElementById('result-restart-button');
     resultCloseButtonElement = document.getElementById('result-close-button');
+    rankingButtonElement = document.getElementById('ranking-button');
+    rankingModalElement = document.getElementById('ranking-modal');
+    rankingListElement = document.getElementById('ranking-list');
+    rankingEmptyElement = document.getElementById('ranking-empty');
+    rankingCloseButtonElement = document.getElementById('ranking-close-button');
+    sortSelectorElement = document.getElementById('sort-selector');
     if (!isValidBoardConfig()) {
         showConfigErrorModal();
         return;
     }
     showNameModal();
 }
-
 document.addEventListener('DOMContentLoaded', initializeDom);

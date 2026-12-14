@@ -1,5 +1,4 @@
 'use strict';
-
 var BOARD_SIZE = 8;
 var MINE_COUNT = 10;
 var playerName = '';
@@ -9,16 +8,13 @@ var timerSeconds = 0;
 var timerIntervalId = null;
 var isFirstClick = true;
 var isGameOver = false;
-
 function setDifficulty(size, mineCount) {
     BOARD_SIZE = size;
     MINE_COUNT = mineCount;
 }
-
 function isValidBoardConfig() {
     return MINE_COUNT > 0 && MINE_COUNT < BOARD_SIZE * BOARD_SIZE;
 }
-
 function buildBoardData() {
     var row;
     var col;
@@ -39,7 +35,6 @@ function buildBoardData() {
         gameBoard.push(boardRow);
     }
 }
-
 function placeMines() {
     var minesPlaced;
     var randomRow;
@@ -54,11 +49,9 @@ function placeMines() {
         }
     }
 }
-
 function isValidCell(row, col) {
     return row >= 0 && row < BOARD_SIZE && col >= 0 && col < BOARD_SIZE;
 }
-
 function countAdjacentMines(row, col) {
     var neighborRow;
     var neighborCol;
@@ -75,21 +68,17 @@ function countAdjacentMines(row, col) {
     }
     return mineCount;
 }
-
 function incrementTimer() {
     timerSeconds++;
     updateTimerDisplay();
 }
-
 function startTimer() {
     timerIntervalId = setInterval(incrementTimer, 1000);
 }
-
 function stopTimer() {
     clearInterval(timerIntervalId);
     timerIntervalId = null;
 }
-
 function revealAllMines() {
     var row;
     var col;
@@ -104,16 +93,16 @@ function revealAllMines() {
         }
     }
 }
-
 function endGame(didWin) {
     isGameOver = true;
     stopTimer();
     if (!didWin) {
         revealAllMines();
     }
+    saveResult(playerName, didWin, BOARD_SIZE, timerSeconds);
+    playResultSound(didWin);
     showResultModal(didWin);
 }
-
 function checkWinCondition() {
     var row;
     var col;
@@ -132,7 +121,6 @@ function checkWinCondition() {
         endGame(true);
     }
 }
-
 function revealCell(row, col) {
     var cell = gameBoard[row][col];
     if (isGameOver || cell.isRevealed || cell.isFlagged) {
@@ -153,7 +141,6 @@ function revealCell(row, col) {
     }
     checkWinCondition();
 }
-
 function revealAdjacentCells(row, col) {
     var neighborRow;
     var neighborCol;
@@ -165,7 +152,6 @@ function revealAdjacentCells(row, col) {
         }
     }
 }
-
 function countFlaggedNeighbors(row, col) {
     var neighborRow;
     var neighborCol;
@@ -181,7 +167,6 @@ function countFlaggedNeighbors(row, col) {
     }
     return flaggedCount;
 }
-
 function chordCell(row, col) {
     var cell = gameBoard[row][col];
     var neighborRow;
@@ -200,7 +185,6 @@ function chordCell(row, col) {
         }
     }
 }
-
 function toggleFlag(row, col) {
     var cell = gameBoard[row][col];
     if (isGameOver || cell.isRevealed) {
@@ -215,7 +199,6 @@ function toggleFlag(row, col) {
     updateCellFlagVisual(cell);
     updateMineCounterDisplay();
 }
-
 function calculateAdjacentMines() {
     var row;
     var col;
@@ -227,7 +210,6 @@ function calculateAdjacentMines() {
         }
     }
 }
-
 function resetGame() {
     isGameOver = false;
     isFirstClick = true;

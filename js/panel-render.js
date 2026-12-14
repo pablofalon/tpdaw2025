@@ -1,5 +1,4 @@
 'use strict';
-
 function formatCounterValue(value) {
     var isNegative = value < 0;
     var digitsText = String(Math.abs(value));
@@ -12,11 +11,9 @@ function formatCounterValue(value) {
     }
     return digitsText;
 }
-
 function updateMineCounterDisplay() {
     mineCounterElement.textContent = formatCounterValue(minesRemaining);
 }
-
 function updateTimerDisplay() {
     timerDisplayElement.textContent = formatCounterValue(timerSeconds);
 }

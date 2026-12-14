@@ -1,7 +1,5 @@
 'use strict';
-
 var cellElements = [];
-
 function createCellElement(cellData) {
     var cellElement = document.createElement('div');
     cellElement.className = 'board-cell';
@@ -9,13 +7,11 @@ function createCellElement(cellData) {
     cellElement.dataset.col = cellData.col;
     return cellElement;
 }
-
 function clearBoardElement() {
     while (gameBoardElement.firstChild) {
         gameBoardElement.removeChild(gameBoardElement.firstChild);
     }
 }
-
 function renderBoard() {
     var row;
     var col;
@@ -34,7 +30,6 @@ function renderBoard() {
         cellElements.push(elementRow);
     }
 }
-
 function updateCellFlagVisual(cellData) {
     var cellElement = cellElements[cellData.row][cellData.col];
     if (cellData.isFlagged) {
@@ -45,7 +40,6 @@ function updateCellFlagVisual(cellData) {
         cellElement.textContent = '';
     }
 }
-
 function updateCellElement(cellData) {
     var cellElement = cellElements[cellData.row][cellData.col];
     cellElement.classList.add('revealed');
