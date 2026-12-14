@@ -19,6 +19,7 @@ var rankingModalElement;
 var rankingListElement;
 var rankingEmptyElement;
 var rankingCloseButtonElement;
+var sortSelectorElement;
 function initializeDom() {
     nameModalElement = document.getElementById('name-modal');
     playerNameInputElement = document.getElementById('player-name-input');
@@ -40,6 +41,7 @@ function initializeDom() {
     rankingListElement = document.getElementById('ranking-list');
     rankingEmptyElement = document.getElementById('ranking-empty');
     rankingCloseButtonElement = document.getElementById('ranking-close-button');
+    sortSelectorElement = document.getElementById('sort-selector');
     if (!isValidBoardConfig()) {
         showConfigErrorModal();
         return;

@@ -67,6 +67,11 @@ function handleRankingButtonClick() {
 function handleRankingCloseButtonClick() {
     hideRankingModal();
 }
+function handleSortButtonClick(clickEvent) {
+    if (clickEvent.target.classList.contains('sort-button')) {
+        selectRankingSort(clickEvent.target.dataset.sort);
+    }
+}
 function handleKeyDown(keyEvent) {
     if (keyEvent.target.tagName.toLowerCase() === 'input') {
         return;
@@ -89,6 +94,7 @@ function attachEventListeners() {
     resultCloseButtonElement.addEventListener('click', handleResultCloseButtonClick);
     rankingButtonElement.addEventListener('click', handleRankingButtonClick);
     rankingCloseButtonElement.addEventListener('click', handleRankingCloseButtonClick);
+    sortSelectorElement.addEventListener('click', handleSortButtonClick);
     document.addEventListener('keydown', handleKeyDown);
 }
 document.addEventListener('DOMContentLoaded', attachEventListeners);

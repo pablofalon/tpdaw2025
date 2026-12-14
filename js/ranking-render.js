@@ -2,6 +2,9 @@
 function compareByScore(firstResult, secondResult) {
     return secondResult.score - firstResult.score || firstResult.duration - secondResult.duration;
 }
+function compareByDate(firstResult, secondResult) {
+    return secondResult.date - firstResult.date;
+}
 function createRankingCell(text) {
     var cellElement = document.createElement('span');
     cellElement.className = 'ranking-cell';
@@ -17,8 +20,8 @@ function createRankingRow(result) {
     rowElement.appendChild(createRankingCell(result.duration + ' s'));
     return rowElement;
 }
-function renderRanking() {
-    var results = loadResults().sort(compareByScore);
+function renderRanking(sortKey) {
+    var results = loadResults().sort(sortKey === 'date' ? compareByDate : compareByScore);
     var resultIndex;
     while (rankingListElement.firstChild) {
         rankingListElement.removeChild(rankingListElement.firstChild);
@@ -28,8 +31,16 @@ function renderRanking() {
     }
     rankingEmptyElement.classList.toggle('hidden', results.length > 0);
 }
+function selectRankingSort(sortKey) {
+    var sortButtons = sortSelectorElement.querySelectorAll('.sort-button');
+    var buttonIndex;
+    for (buttonIndex = 0; buttonIndex < sortButtons.length; buttonIndex++) {
+        sortButtons[buttonIndex].classList.toggle('selected', sortButtons[buttonIndex].dataset.sort === sortKey);
+    }
+    renderRanking(sortKey);
+}
 function showRankingModal() {
-    renderRanking();
+    selectRankingSort('score');
     rankingModalElement.classList.remove('hidden');
 }
 function hideRankingModal() {
