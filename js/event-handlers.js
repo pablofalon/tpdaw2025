@@ -2,7 +2,7 @@
 
 function isValidPlayerName(name) {
     var trimmedName = name.trim();
-    return /^[A-Za-zÀ-ÖØ-öø-ÿ ]{3,}$/.test(trimmedName);
+    return /^[A-Za-zÀ-ÖØ-öø-ÿ ]+$/.test(trimmedName) && trimmedName.replace(/ /g, '').length >= 3;
 }
 
 function handleNameSubmit() {
@@ -65,8 +65,15 @@ function handleResetButtonClick() {
     resetGame();
 }
 
+function handleResultCloseButtonClick() {
+    hideResultModal();
+}
+
 function handleKeyDown(keyEvent) {
     if (keyEvent.target.tagName.toLowerCase() === 'input') {
+        return;
+    }
+    if (!nameModalElement.classList.contains('hidden') || !configErrorModalElement.classList.contains('hidden')) {
         return;
     }
     if (keyEvent.code === 'Space') {
@@ -81,6 +88,8 @@ function attachEventListeners() {
     gameBoardElement.addEventListener('click', handleBoardClick);
     gameBoardElement.addEventListener('contextmenu', handleBoardRightClick);
     resetButtonElement.addEventListener('click', handleResetButtonClick);
+    resultRestartButtonElement.addEventListener('click', handleResetButtonClick);
+    resultCloseButtonElement.addEventListener('click', handleResultCloseButtonClick);
     document.addEventListener('keydown', handleKeyDown);
 }
 

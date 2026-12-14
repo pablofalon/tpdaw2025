@@ -13,6 +13,8 @@ var resultModalElement;
 var resultTitleElement;
 var resultMessageElement;
 var configErrorModalElement;
+var resultRestartButtonElement;
+var resultCloseButtonElement;
 
 function showConfigErrorModal() {
     configErrorModalElement.classList.remove('hidden');
@@ -51,6 +53,8 @@ function initializeDom() {
     resultTitleElement = document.getElementById('result-title');
     resultMessageElement = document.getElementById('result-message');
     configErrorModalElement = document.getElementById('config-error-modal');
+    resultRestartButtonElement = document.getElementById('result-restart-button');
+    resultCloseButtonElement = document.getElementById('result-close-button');
     if (!isValidBoardConfig()) {
         showConfigErrorModal();
         return;

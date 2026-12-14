@@ -18,7 +18,9 @@
                 <button id="reset-button" class="reset-button" type="button">🙂</button>
                 <div id="timer-display" class="counter-display">000</div>
             </div>
-            <div id="game-board" class="game-board size-8"></div>
+            <div class="board-scroll">
+                <div id="game-board" class="game-board size-8"></div>
+            </div>
         </section>
     </main>
     <footer class="page-footer">
@@ -44,6 +46,10 @@
         <div class="modal-box">
             <h2 id="result-title"></h2>
             <p id="result-message"></p>
+            <div class="modal-actions">
+                <button id="result-restart-button" class="modal-button" type="button">Jugar de nuevo</button>
+                <button id="result-close-button" class="modal-button secondary" type="button">Cerrar</button>
+            </div>
         </div>
     </div>
     <div id="config-error-modal" class="modal-overlay hidden">
