@@ -118,6 +118,9 @@ function checkWinCondition() {
     var row;
     var col;
     var revealedSafeCount = 0;
+    if (isGameOver) {
+        return;
+    }
     for (row = 0; row < BOARD_SIZE; row++) {
         for (col = 0; col < BOARD_SIZE; col++) {
             if (!gameBoard[row][col].isMine && gameBoard[row][col].isRevealed) {
