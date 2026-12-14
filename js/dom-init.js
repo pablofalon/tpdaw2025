@@ -14,6 +14,11 @@ var resultMessageElement;
 var configErrorModalElement;
 var resultRestartButtonElement;
 var resultCloseButtonElement;
+var rankingButtonElement;
+var rankingModalElement;
+var rankingListElement;
+var rankingEmptyElement;
+var rankingCloseButtonElement;
 function initializeDom() {
     nameModalElement = document.getElementById('name-modal');
     playerNameInputElement = document.getElementById('player-name-input');
@@ -30,6 +35,11 @@ function initializeDom() {
     configErrorModalElement = document.getElementById('config-error-modal');
     resultRestartButtonElement = document.getElementById('result-restart-button');
     resultCloseButtonElement = document.getElementById('result-close-button');
+    rankingButtonElement = document.getElementById('ranking-button');
+    rankingModalElement = document.getElementById('ranking-modal');
+    rankingListElement = document.getElementById('ranking-list');
+    rankingEmptyElement = document.getElementById('ranking-empty');
+    rankingCloseButtonElement = document.getElementById('ranking-close-button');
     if (!isValidBoardConfig()) {
         showConfigErrorModal();
         return;

@@ -61,11 +61,17 @@ function handleResetButtonClick() {
 function handleResultCloseButtonClick() {
     hideResultModal();
 }
+function handleRankingButtonClick() {
+    showRankingModal();
+}
+function handleRankingCloseButtonClick() {
+    hideRankingModal();
+}
 function handleKeyDown(keyEvent) {
     if (keyEvent.target.tagName.toLowerCase() === 'input') {
         return;
     }
-    if (!nameModalElement.classList.contains('hidden') || !configErrorModalElement.classList.contains('hidden')) {
+    if (!nameModalElement.classList.contains('hidden') || !configErrorModalElement.classList.contains('hidden') || !rankingModalElement.classList.contains('hidden')) {
         return;
     }
     if (keyEvent.code === 'Space') {
@@ -81,6 +87,8 @@ function attachEventListeners() {
     resetButtonElement.addEventListener('click', handleResetButtonClick);
     resultRestartButtonElement.addEventListener('click', handleResetButtonClick);
     resultCloseButtonElement.addEventListener('click', handleResultCloseButtonClick);
+    rankingButtonElement.addEventListener('click', handleRankingButtonClick);
+    rankingCloseButtonElement.addEventListener('click', handleRankingCloseButtonClick);
     document.addEventListener('keydown', handleKeyDown);
 }
 document.addEventListener('DOMContentLoaded', attachEventListeners);

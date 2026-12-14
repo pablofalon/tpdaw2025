@@ -12,6 +12,13 @@ body {
     align-items: center;
     padding: 24px 0;
 }
+.header-button {
+    margin-top: 8px;
+    padding: 6px 16px;
+    border: 2px solid #808080;
+    background-color: #f0f0f0;
+    font-size: 14px;
+}
 .page-main {
     display: flex;
     flex: 1;
@@ -143,6 +150,30 @@ body {
     gap: 8px;
     margin-top: 16px;
 }
+.ranking-empty {
+    margin-bottom: 8px;
+    text-align: center;
+    font-size: 14px;
+}
+.ranking-row {
+    display: flex;
+    gap: 8px;
+    padding: 4px 0;
+    font-size: 13px;
+}
+.ranking-head {
+    font-weight: bold;
+}
+.ranking-cell {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+.ranking-list {
+    max-height: 50vh;
+    margin-bottom: 16px;
+    overflow-y: auto;
+}
 .contact-form {
     display: flex;
     flex-direction: column;
@@ -224,6 +255,10 @@ body {
 }
 .modal-button.secondary {
     background-color: #707070;
+}
+.modal-box.ranking-box {
+    width: 440px;
+    max-width: 95%;
 }
 .form-field label {
     margin-bottom: 8px;
