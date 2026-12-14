@@ -1,10 +1,8 @@
 'use strict';
-
 function isValidPlayerName(name) {
     var trimmedName = name.trim();
     return /^[A-Za-zÀ-ÖØ-öø-ÿ ]+$/.test(trimmedName) && trimmedName.replace(/ /g, '').length >= 3;
 }
-
 function handleNameSubmit() {
     var enteredName = playerNameInputElement.value;
     if (isValidPlayerName(enteredName)) {
@@ -16,7 +14,6 @@ function handleNameSubmit() {
         nameErrorElement.classList.remove('hidden');
     }
 }
-
 function handleDifficultyButtonClick(clickEvent) {
     var targetElement = clickEvent.target;
     var difficultyButtons;
@@ -31,7 +28,6 @@ function handleDifficultyButtonClick(clickEvent) {
     targetElement.classList.add('selected');
     setDifficulty(parseInt(targetElement.dataset.size, 10), parseInt(targetElement.dataset.mines, 10));
 }
-
 function handleBoardClick(clickEvent) {
     var targetElement = clickEvent.target;
     var row;
@@ -47,7 +43,6 @@ function handleBoardClick(clickEvent) {
         revealCell(row, col);
     }
 }
-
 function handleBoardRightClick(clickEvent) {
     var targetElement = clickEvent.target;
     var row;
@@ -60,15 +55,12 @@ function handleBoardRightClick(clickEvent) {
     col = parseInt(targetElement.dataset.col, 10);
     toggleFlag(row, col);
 }
-
 function handleResetButtonClick() {
     resetGame();
 }
-
 function handleResultCloseButtonClick() {
     hideResultModal();
 }
-
 function handleKeyDown(keyEvent) {
     if (keyEvent.target.tagName.toLowerCase() === 'input') {
         return;
@@ -81,7 +73,6 @@ function handleKeyDown(keyEvent) {
         resetGame();
     }
 }
-
 function attachEventListeners() {
     nameSubmitButtonElement.addEventListener('click', handleNameSubmit);
     difficultySelectorElement.addEventListener('click', handleDifficultyButtonClick);
@@ -92,5 +83,4 @@ function attachEventListeners() {
     resultCloseButtonElement.addEventListener('click', handleResultCloseButtonClick);
     document.addEventListener('keydown', handleKeyDown);
 }
-
 document.addEventListener('DOMContentLoaded', attachEventListeners);

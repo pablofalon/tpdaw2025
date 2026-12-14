@@ -1,5 +1,4 @@
 'use strict';
-
 var contactFormElement;
 var contactNameInputElement;
 var contactNameErrorElement;
@@ -7,7 +6,6 @@ var contactEmailInputElement;
 var contactEmailErrorElement;
 var contactMessageInputElement;
 var contactMessageErrorElement;
-
 function initializeContactDom() {
     contactFormElement = document.getElementById('contact-form');
     contactNameInputElement = document.getElementById('contact-name');
@@ -17,5 +15,4 @@ function initializeContactDom() {
     contactMessageInputElement = document.getElementById('contact-message');
     contactMessageErrorElement = document.getElementById('contact-message-error');
 }
-
 document.addEventListener('DOMContentLoaded', initializeContactDom);
