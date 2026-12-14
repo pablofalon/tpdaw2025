@@ -100,6 +100,7 @@ function endGame(didWin) {
         revealAllMines();
     }
     saveResult(playerName, didWin, BOARD_SIZE, timerSeconds);
+    playResultSound(didWin);
     showResultModal(didWin);
 }
 function checkWinCondition() {

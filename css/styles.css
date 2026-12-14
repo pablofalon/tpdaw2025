@@ -12,8 +12,12 @@ body {
     align-items: center;
     padding: 24px 0;
 }
-.header-button {
+.header-actions {
+    display: flex;
+    gap: 8px;
     margin-top: 8px;
+}
+.header-button {
     padding: 6px 16px;
     border: 2px solid #808080;
     background-color: #f0f0f0;
@@ -266,6 +270,81 @@ body {
 .form-field label {
     margin-bottom: 8px;
     font-size: 14px;
+}
+.dark-theme {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+}
+.dark-theme .header-button,
+.dark-theme .reset-button,
+.dark-theme .difficulty-button,
+.dark-theme .sort-button {
+    border: 2px solid #666666;
+    background-color: #3a3a3a;
+    color: #e0e0e0;
+}
+.dark-theme .difficulty-button.selected,
+.dark-theme .sort-button.selected {
+    background-color: #2e7d32;
+    color: #ffffff;
+}
+.dark-theme .game-container,
+.dark-theme .game-panel,
+.dark-theme .modal-box,
+.dark-theme .contact-form {
+    border-color: #555555;
+    background-color: #2b2b2b;
+}
+.dark-theme .modal-input,
+.dark-theme .form-input,
+.dark-theme .form-textarea {
+    border-color: #666666;
+    background-color: #3a3a3a;
+    color: #e0e0e0;
+}
+.dark-theme .footer-link {
+    color: #8ab4f8;
+}
+.dark-theme .game-board {
+    background-color: #555555;
+}
+.dark-theme .board-cell {
+    border-color: #222222;
+    background-color: #5a5a5a;
+}
+.dark-theme .board-cell.revealed {
+    border-color: #444444;
+    background-color: #303030;
+}
+.dark-theme .board-cell.mine {
+    background-color: #a83232;
+}
+.dark-theme .board-cell.flagged {
+    background-color: #8a7400;
+}
+.dark-theme .board-cell.adjacent-1 {
+    color: #6ea8ff;
+}
+.dark-theme .board-cell.adjacent-2 {
+    color: #6fcf6f;
+}
+.dark-theme .board-cell.adjacent-3 {
+    color: #ff6b6b;
+}
+.dark-theme .board-cell.adjacent-4 {
+    color: #b39dff;
+}
+.dark-theme .board-cell.adjacent-5 {
+    color: #ff9e6b;
+}
+.dark-theme .board-cell.adjacent-6 {
+    color: #4dd0d0;
+}
+.dark-theme .board-cell.adjacent-7 {
+    color: #ffffff;
+}
+.dark-theme .board-cell.adjacent-8 {
+    color: #bbbbbb;
 }
 @media (max-width: 400px) {
     .page-header h1 {
